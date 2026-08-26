@@ -38,6 +38,17 @@ Key files:
 - Follow `.github/instructions/css-utilities.instructions.md` for styles and `.github/instructions/frontend-design.instructions.md` for redesigns.
 - Avoid new frameworks, build tools, or inline SVGs unless explicitly requested.
 
+## Design Guide
+
+- Treat Soc Ops as a social field tool: make the board the visual focus and keep every action direct, legible, and easy to scan.
+- Preserve the editorial terminal direction: warm paper surfaces for briefing states, deep graphite for the active board, acid green for selected/free states, and coral for actions and victory.
+- Use distinctive serif display typography paired with a compact monospace utility voice; avoid generic system-font layouts and decorative visual noise.
+- Prefer strong hierarchy, open space, thin rules, square or lightly framed surfaces, and restrained shadows over nested cards, soft gradients, or oversized marketing sections.
+- Use CSS variables for colors and sizing; keep tile dimensions stable with a 5x5 grid and make prompt text wrap without overflow on narrow screens.
+- Add motion only when it communicates state, such as board entry, tile marking, or victory; honor `prefers-reduced-motion`.
+- Keep contrast, keyboard focus, disabled free-space behavior, hover states, and readable labels intact whenever visual styles change.
+- Keep visible copy in English unless localization is explicitly requested, while using semantic markup and clear labels that can be translated later.
+
 ## Collaboration
 
 - Prefer the smallest root-cause fix; do not rewrite unrelated or user-modified files.

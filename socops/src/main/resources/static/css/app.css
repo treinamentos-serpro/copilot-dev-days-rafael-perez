@@ -1,4 +1,126 @@
-/* Soc Ops — Social Bingo utility stylesheet
+:root {
+    --ink: #17221f;
+    --ink-soft: #30403b;
+    --paper: #f2eee5;
+    --paper-deep: #e4ded1;
+    --line: #b8b9a9;
+    --acid: #c8f169;
+    --acid-dark: #789d27;
+    --coral: #ef765f;
+    --white: #fffdf8;
+    --shadow: rgba(23, 34, 31, 0.16);
+}
+
+html, body { min-height: 100%; margin: 0; }
+
+body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Courier New", Courier, monospace;
+    -webkit-tap-highlight-color: transparent;
+}
+
+button { cursor: pointer; border: 0; background: none; font: inherit; }
+button:disabled { cursor: default; }
+button:focus-visible { outline: 3px solid var(--coral); outline-offset: 4px; }
+
+.lobby-shell {
+    box-sizing: border-box;
+    display: flex;
+    justify-content: space-between;
+    min-height: 100vh;
+    padding: clamp(2rem, 7vw, 6rem) clamp(1.5rem, 8vw, 9rem);
+    background-color: var(--paper);
+    background-image: linear-gradient(135deg, rgba(255, 253, 248, .7) 0 1px, transparent 1px),
+        linear-gradient(45deg, rgba(23, 34, 31, .05) 0 1px, transparent 1px);
+    background-size: 32px 32px;
+}
+
+.lobby-content { width: min(100%, 36rem); margin: auto 0; }
+.eyebrow { margin: 0 0 1.25rem; color: var(--acid-dark); font-size: .7rem; font-weight: 700; letter-spacing: .16em; }
+.lobby-content h1 { margin: 0; font-family: Georgia, serif; font-size: clamp(4rem, 11vw, 8.5rem); font-weight: 400; letter-spacing: -.08em; line-height: .82; }
+.lobby-content h1 span, .wordmark span { color: var(--coral); }
+.lobby-lede { max-width: 28rem; margin: 2rem 0 3rem; color: var(--ink-soft); font-family: Georgia, serif; font-size: 1.35rem; line-height: 1.35; }
+.briefing { border-top: 2px solid var(--ink); border-bottom: 1px solid var(--line); margin-bottom: 2rem; }
+.briefing-heading, .board-meta, .board-footer { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.briefing-heading { padding: .9rem 0; }
+.briefing-heading h2 { margin: 0; font-size: .85rem; letter-spacing: .08em; text-transform: uppercase; }
+.briefing-code { color: var(--coral); font-size: .65rem; font-weight: 700; }
+.signal-dot, .status-dot { display: inline-block; width: .55rem; height: .55rem; border-radius: 50%; background: var(--acid-dark); box-shadow: 0 0 0 4px rgba(120, 157, 39, .16); }
+.briefing-heading .signal-dot { margin-right: auto; }
+.briefing ol { margin: 0; padding: 0; list-style: none; }
+.briefing li { display: flex; gap: 1rem; padding: .85rem 0; border-top: 1px solid var(--line); color: var(--ink-soft); font-size: .78rem; line-height: 1.4; }
+.briefing li span { color: var(--coral); font-weight: 700; }
+.primary-action { display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 1rem 1.2rem; background: var(--ink); color: var(--paper); font-size: .8rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; transition: background .2s, transform .2s; }
+.primary-action:hover { background: var(--coral); transform: translateY(-3px); }
+.lobby-footnote { color: var(--ink-soft); font-size: .68rem; }
+.lobby-mark { align-self: flex-start; color: var(--coral); font-family: Georgia, serif; font-size: clamp(5rem, 13vw, 11rem); line-height: .75; text-align: right; }
+.lobby-mark span { color: var(--ink); font-family: "Courier New", monospace; font-size: .7rem; letter-spacing: .12em; text-transform: uppercase; }
+
+.game-shell { min-height: 100vh; background: var(--ink); color: var(--paper); }
+.game-header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.25rem clamp(1rem, 5vw, 5rem); border-bottom: 1px solid #3d4b45; }
+.back-action { color: #c4cec7; font-size: .7rem; letter-spacing: .05em; }
+.back-action span { margin-right: .45rem; color: var(--acid); font-size: 1rem; }
+.back-action:hover { color: var(--acid); }
+.wordmark { font-family: Georgia, serif; font-size: 1.45rem; }
+.round-status { display: flex; align-items: center; gap: .55rem; color: #aab9b0; font-size: .62rem; letter-spacing: .1em; }
+.status-dot { width: .45rem; height: .45rem; background: var(--coral); box-shadow: 0 0 0 4px rgba(239, 118, 95, .14); }
+.game-content { width: min(calc(100% - 2rem), 60rem); margin: 0 auto; padding: clamp(2rem, 5vw, 4rem) 0; }
+.game-intro { display: flex; align-items: end; justify-content: space-between; gap: 2rem; margin-bottom: 2rem; }
+.game-intro .eyebrow { margin-bottom: .8rem; }
+.game-intro h1 { margin: 0; color: var(--white); font-family: Georgia, serif; font-size: clamp(2.2rem, 6vw, 4.5rem); font-weight: 400; line-height: .95; }
+.game-hint { max-width: 16rem; margin: 0; color: #aab9b0; font-size: .72rem; line-height: 1.5; text-align: right; }
+.bingo-banner { margin-bottom: 1rem; padding: .8rem 1rem; background: var(--coral); color: var(--ink); font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-align: center; text-transform: uppercase; }
+.bingo-banner span { margin-right: .5rem; }
+.board-frame { border: 1px solid #53635b; padding: clamp(.6rem, 2vw, 1.2rem); background: #24332e; box-shadow: 12px 12px 0 rgba(0, 0, 0, .18); }
+.board-meta, .board-footer { color: #aab9b0; font-size: .58rem; letter-spacing: .1em; }
+.board-meta { padding: 0 0 .8rem; }
+.board-footer { padding: .8rem 0 0; }
+.board-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; width: 100%; aspect-ratio: 1; }
+.bingo-tile { position: relative; display: flex; align-items: center; justify-content: center; min-width: 0; min-height: 0; padding: clamp(.3rem, 1.4vw, .8rem); border: 1px solid #66766d; color: var(--paper); font-size: clamp(.58rem, 1.45vw, .8rem); line-height: 1.2; text-align: center; user-select: none; transition: background .2s, color .2s, border-color .2s, transform .2s; }
+.bingo-tile span:first-child { overflow-wrap: anywhere; }
+.tile-open { background: #30413a; }
+.tile-open:hover { border-color: var(--acid); background: #3d5046; transform: translateY(-2px); }
+.tile-marked { border-color: var(--acid); background: var(--acid); color: var(--ink); animation: mark-in .25s ease-out; }
+.tile-winning { border-color: var(--coral); background: var(--coral); color: var(--ink); animation: winning-pulse .8s ease-out; }
+.tile-free { border-color: var(--acid-dark); background: #536633; color: var(--white); font-weight: 700; }
+.tile-check { position: absolute; top: .3rem; right: .35rem; color: var(--acid-dark); font-size: .72rem; }
+.tile-winning .tile-check { color: var(--ink); }
+
+.victory-overlay { position: fixed; inset: 0; z-index: 50; display: flex; align-items: center; justify-content: center; padding: 1rem; background: rgba(23, 34, 31, .86); }
+.victory-card { width: min(100%, 25rem); padding: 2rem; border: 1px solid var(--coral); background: var(--paper); color: var(--ink); box-shadow: 12px 12px 0 rgba(0, 0, 0, .25); text-align: center; animation: card-in .35s ease-out; }
+.victory-card .eyebrow { color: var(--coral); }
+.victory-mark { display: grid; place-items: center; width: 4rem; height: 4rem; margin: 1rem auto; border-radius: 50%; background: var(--acid); font-size: 2rem; font-weight: 700; }
+.victory-card h2 { margin: 0; font-family: Georgia, serif; font-size: 3.5rem; font-weight: 400; line-height: 1; }
+.victory-card p:not(.eyebrow) { margin: .8rem 0 2rem; color: var(--ink-soft); }
+.victory-card .primary-action { background: var(--ink); }
+
+@keyframes mark-in { from { transform: scale(.85); } to { transform: scale(1); } }
+@keyframes winning-pulse { 0%, 100% { box-shadow: inset 0 0 0 0 transparent; } 50% { box-shadow: inset 0 0 0 4px rgba(255, 253, 248, .35); } }
+@keyframes card-in { from { opacity: 0; transform: translateY(1rem) scale(.96); } to { opacity: 1; transform: translateY(0) scale(1); } }
+
+@media (max-width: 680px) {
+    .lobby-shell { display: block; padding: 3rem 1.25rem; }
+    .lobby-content { margin: 0; }
+    .lobby-content h1 { font-size: 5rem; }
+    .lobby-lede { margin: 1.5rem 0 2.5rem; font-size: 1.1rem; }
+    .lobby-mark { display: none; }
+    .game-header { padding: 1rem; }
+    .round-status { font-size: 0; }
+    .round-status .status-dot { margin: 0; }
+    .game-content { width: min(calc(100% - 1.25rem), 40rem); padding-top: 2rem; }
+    .game-intro { display: block; margin-bottom: 1.5rem; }
+    .game-intro h1 { font-size: 2.5rem; }
+    .game-hint { max-width: none; margin-top: 1rem; text-align: left; }
+    .board-frame { padding: .45rem; box-shadow: 6px 6px 0 rgba(0, 0, 0, .18); }
+    .board-meta, .board-footer { padding-left: .2rem; padding-right: .2rem; font-size: .5rem; }
+    .board-meta span:last-child, .board-footer span:last-child { text-align: right; }
+    .bingo-tile { font-size: clamp(.52rem, 2.3vw, .72rem); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}/* Soc Ops — Social Bingo utility stylesheet
    Derived from the original Blazor app's Tailwind-like helpers.
    Blazor-specific selectors (#blazor-error-ui, .blazor-error-boundary,
    .loading-progress) have been stripped out. */
